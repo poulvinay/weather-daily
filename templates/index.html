@@ -9,11 +9,6 @@
 {% endblock %}
 
 {% block content %}
-    <button class="theme-toggle" id="themeToggle">
-        <i class="fa-solid fa-moon"></i>
-        <span>Dark</span>
-    </button>
-
     <div class="container">
 
         <div class="header">
@@ -95,13 +90,6 @@
         </div>
 
 
-        <div class="bottom-nav">
-            <button class="nav-btn" id="btnToday" onclick="openSlider('forecast', 0)">Today</button>
-            <button class="nav-btn" id="btnDay1" onclick="openSlider('forecast', 1)">Tomorrow</button>
-            <button class="nav-btn" id="btnDay2" onclick="openSlider('forecast', 2)">Later</button>
-            <button class="nav-btn" id="btnCharts" onclick="openSlider('charts')">Overall Stats</button>
-        </div>
-
         <div id="sliderOverlay" class="slider-overlay" onclick="closeSliders()"></div>
 
         <div id="forecastSlider" class="bottom-slider">
@@ -137,6 +125,20 @@
                 </div>
             </div>
 
+        </div>
+
+        <div class="bottom-controls">
+            <div class="bottom-nav">
+                <button class="nav-btn" id="btnToday" onclick="openSlider('forecast', 0)">Today</button>
+                <button class="nav-btn" id="btnDay1" onclick="openSlider('forecast', 1)">Tomorrow</button>
+                <button class="nav-btn" id="btnDay2" onclick="openSlider('forecast', 2)">Later</button>
+                <button class="nav-btn" id="btnCharts" onclick="openSlider('charts')">Overall Stats</button>
+            </div>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                <span>Dark</span>
+            </button>
+        </div>
     </div>
 
 

@@ -83,6 +83,7 @@ body.loading-weather::after {
     padding: 24px;
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
     background: rgba(15, 23, 42, 0.55);
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(20px);
@@ -378,7 +379,6 @@ body.light-theme .map-info-trigger {
 /* ── Theme & Dev Info ────────────────────────────────────────────────────── */
 
 .theme-toggle, .dev-info {
-    position: absolute;
     background: var(--bg-card-dark);
     backdrop-filter: blur(10px);
     border: 1px solid var(--border-dark);
@@ -387,7 +387,6 @@ body.light-theme .map-info-trigger {
     font-size: 13px;
     color: white;
     cursor: pointer;
-    z-index: 1000; /* Above overlay */
 }
 
 body.light-theme .theme-toggle, 
@@ -397,22 +396,51 @@ body.light-theme .dev-info {
     border-color: var(--border-light);
 }
 
-.theme-toggle { top: 20px; right: 12px; }
+.bottom-controls > .theme-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 16px;
+}
+
+.bottom-controls > .theme-toggle span { display: none; }
 .weather-main .dev-info {
     top: 5px;
     right: 5px;
     bottom: auto;
 }
-.dev-info { bottom: 90px; right: 24px; }
+.dev-info {
+    position: absolute;
+    bottom: 90px;
+    right: 24px;
+    z-index: 1000;
+}
 
 
 
 /* ── Bottom Navigation ────────────────────────────────────────────────────── */
 
+.bottom-controls {
+    display: flex;
+    position: relative;
+    align-self: stretch;
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
+    z-index: 100;
+}
+
 .bottom-nav {
     display: flex;
-    align-self: center;
-    margin-top: auto;
     gap: 12px;
     padding: 12px 24px;
     background: rgba(15, 23, 42, 0.9);
@@ -767,10 +795,6 @@ body.light-theme .map-info-modal-content {
         max-width: 100%;
     }
     
-    .theme-toggle {
-        align-self: flex-end;
-    }
-    
     .dev-info {
         padding: 4px 10px;
         font-size: 10px;
@@ -855,14 +879,30 @@ body.light-theme .map-info-modal-content {
     }
     
     .bottom-nav {
-        width: 92%;
-        padding: 8px 16px;
+        width: auto;
+        max-width: calc(100% - 48px);
+        min-width: 0;
+        padding: 6px 8px;
+        gap: 4px;
+    }
+
+    .bottom-controls {
+        align-self: stretch;
         gap: 8px;
+        width: 100%;
     }
     
     .nav-btn {
-        padding: 8px 12px;
-        font-size: 11px;
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 8px 2px;
+        font-size: 10px;
+    }
+
+    .bottom-controls > .theme-toggle {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
     }
     
     .slider-header {

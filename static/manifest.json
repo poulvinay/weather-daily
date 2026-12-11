@@ -4,8 +4,8 @@
   "description": "A premium, modular weather dashboard with real-time mapping and forecast charts.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#3b82f6",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "/static/icons/icon-192.png",
