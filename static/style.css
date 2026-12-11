@@ -10,12 +10,14 @@
     --bg-slider-dark: linear-gradient(to bottom, #1e293b, #0f172a);
     --text-dark: #f9fafb;
     --border-dark: rgba(148, 163, 184, 0.35);
+    --overlay-dark: rgba(0, 0, 0, 0.72);
     
     --bg-light: #f1f5f9;
     --bg-card-light: rgba(255, 255, 255, 0.85);
     --bg-slider-light: linear-gradient(to bottom, #ffffff, #f8fafc);
     --text-light: #0f172a;
     --border-light: rgba(148, 163, 184, 0.4);
+    --overlay-light: rgba(255, 255, 255, 0.58);
     
     --accent: #3b82f6;
     --accent-glow: rgba(59, 130, 246, 0.3);
@@ -38,6 +40,11 @@ body {
 body.light-theme {
     background: var(--bg-light);
     color: var(--text-light);
+}
+
+.weather-main,
+#map {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
 }
 
 /* ── Global Loader ────────────────────────────────────────────────────────── */
@@ -362,6 +369,12 @@ body.light-theme #map {
     justify-content: center;
 }
 
+body.light-theme .map-info-trigger {
+    background: var(--bg-card-light);
+    color: var(--text-light);
+    border-color: var(--border-light);
+}
+
 /* ── Theme & Dev Info ────────────────────────────────────────────────────── */
 
 .theme-toggle, .dev-info {
@@ -426,6 +439,9 @@ body.light-theme .bottom-nav {
     cursor: pointer;
 }
 
+body.light-theme .nav-btn { color: var(--text-light); }
+body.light-theme .nav-btn.active { color: white; }
+
 .nav-btn.active {
     background: var(--accent);
     color: white;
@@ -436,12 +452,17 @@ body.light-theme .bottom-nav {
 .slider-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: var(--overlay-dark);
     backdrop-filter: blur(12px);
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
     transition: 0.5s;
+}
+
+body.light-theme .slider-overlay {
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .slider-overlay.open { opacity: 1; visibility: visible; }
@@ -572,8 +593,9 @@ body.light-theme .chart-card {
     margin-top: 12px;
 }
 
-body.light-theme .forecast-card.show {
-    background: white;
+body.light-theme #forecast.forecast-grid.filtering .forecast-card.show {
+    background: #fff;
+    color: var(--text-light);
     border-color: var(--border-light);
 }
 
@@ -677,13 +699,15 @@ body.light-theme .hourly-row { background: white; border: 1px solid var(--border
 .map-info-modal {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.8);
+    background: var(--overlay-dark);
     backdrop-filter: blur(15px);
     display: none;
     align-items: center;
     justify-content: center;
     z-index: 2000;
 }
+
+body.light-theme .map-info-modal { background: var(--overlay-light); }
 
 .map-info-modal.open { display: flex; }
 
@@ -694,11 +718,13 @@ body.light-theme .hourly-row { background: white; border: 1px solid var(--border
     padding: 32px;
     border-radius: 32px;
     border: 1px solid var(--border-dark);
+    color: var(--text-dark);
 }
 
 body.light-theme .map-info-modal-content {
     background: white;
     color: var(--text-light);
+    border-color: var(--border-light);
 }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
